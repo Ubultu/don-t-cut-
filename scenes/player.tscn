@@ -27,3 +27,15 @@ position = Vector2(0, -77)
 [node name="BackSensor" type="Marker2D" parent="." unique_id=960285404]
 visibility_layer = 2
 position = Vector2(0, 77)
+
+[node name="LeftSkidMark" type="Line2D" parent="." unique_id=993047401]
+position = Vector2(27, -57)
+width = 4.0
+default_color = Color(0.44032493, 0.42351562, 0.45935583, 1)
+antialiased = true
+
+[node name="RightSkidMark" type="Line2D" parent="." unique_id=1033345396]
+position = Vector2(27, 57)
+width = 4.0
+default_color = Color(0.4392157, 0.42352942, 0.45882353, 1)
+antialiased = true

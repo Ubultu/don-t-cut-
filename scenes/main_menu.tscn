@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://cru86u7n0quih"]
+
+[ext_resource type="Script" uid="uid://by53yiyne5u3l" path="res://scripts/main_menu.gd" id="1_l6cm7"]
+[ext_resource type="Texture2D" uid="uid://b76eglqf1alfy" path="res://textures/PCbutton.png" id="2_bqqt6"]
+[ext_resource type="Texture2D" uid="uid://mbblhlm0wdvx" path="res://textures/MOBILEButton.png" id="3_wu84c"]
+
+[node name="MainMenu" type="Control" unique_id=1499250048]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_l6cm7")
+
+[node name="TitleLable" type="Label" parent="." unique_id=2043019861]
+layout_mode = 0
+offset_left = 350.0
+offset_top = -3.0
+offset_right = 730.0
+offset_bottom = 137.0
+text = "Don't CUT"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PCButton" type="Button" parent="." unique_id=1540198283]
+layout_mode = 0
+offset_left = 101.0
+offset_top = 135.0
+offset_right = 501.0
+offset_bottom = 535.0
+icon = ExtResource("2_bqqt6")
+flat = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="MobileButton" type="Button" parent="." unique_id=1114390809]
+layout_mode = 0
+offset_left = 663.0
+offset_top = 135.0
+offset_right = 1063.0
+offset_bottom = 535.0
+icon = ExtResource("3_wu84c")
+flat = true
+icon_alignment = 1
+expand_icon = true
+
+[connection signal="pressed" from="PCButton" to="." method="_on_pc_button_pressed"]
+[connection signal="pressed" from="MobileButton" to="." method="_on_mobile_button_pressed"]

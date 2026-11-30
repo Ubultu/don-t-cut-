@@ -19,3 +19,8 @@ func _on_steer_left_button_button_down() -> void:
 	Input.action_press("steer_left")
 func _on_steer_left_button_button_up() -> void:
 	Input.action_release("steer_left")
+
+func _on_handbrake_button_button_down() -> void:
+	Input.action_press("handbrake")
+func _on_handbrake_button_button_up() -> void:
+	Input.action_release("handbrake")

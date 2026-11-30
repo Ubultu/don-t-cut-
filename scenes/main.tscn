@@ -22,9 +22,9 @@ position = Vector2(1690, 2328)
 scale = Vector2(11.034, 11.034)
 texture = ExtResource("3_sugp2")
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1872543378]
+[node name="MobileUI" type="CanvasLayer" parent="." unique_id=1872543378]
 
-[node name="Control" type="Control" parent="CanvasLayer" unique_id=580888056]
+[node name="Control" type="Control" parent="MobileUI" unique_id=580888056]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -33,7 +33,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("4_jyhfs")
 
-[node name="AccelerateButton" type="Button" parent="CanvasLayer/Control" unique_id=1380352980]
+[node name="AccelerateButton" type="Button" parent="MobileUI/Control" unique_id=1380352980]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 1.0
@@ -50,7 +50,7 @@ icon = ExtResource("5_tipki")
 icon_alignment = 1
 expand_icon = true
 
-[node name="BrakeButton" type="Button" parent="CanvasLayer/Control" unique_id=88160313]
+[node name="BrakeButton" type="Button" parent="MobileUI/Control" unique_id=88160313]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 1.0
@@ -68,7 +68,7 @@ icon = ExtResource("6_85g3d")
 icon_alignment = 1
 expand_icon = true
 
-[node name="SteerLeftButton" type="Button" parent="CanvasLayer/Control" unique_id=1049701878]
+[node name="SteerLeftButton" type="Button" parent="MobileUI/Control" unique_id=1049701878]
 layout_mode = 0
 offset_left = 12.0
 offset_top = 458.0
@@ -78,7 +78,7 @@ icon = ExtResource("7_choun")
 icon_alignment = 1
 expand_icon = true
 
-[node name="SteerRightButton" type="Button" parent="CanvasLayer/Control" unique_id=1435095003]
+[node name="SteerRightButton" type="Button" parent="MobileUI/Control" unique_id=1435095003]
 layout_mode = 0
 offset_left = 204.0
 offset_top = 458.0
@@ -88,11 +88,22 @@ icon = ExtResource("8_ya4ey")
 icon_alignment = 1
 expand_icon = true
 
-[connection signal="button_down" from="CanvasLayer/Control/AccelerateButton" to="CanvasLayer/Control" method="_on_accelerate_button_button_down"]
-[connection signal="button_up" from="CanvasLayer/Control/AccelerateButton" to="CanvasLayer/Control" method="_on_accelerate_button_button_up"]
-[connection signal="button_down" from="CanvasLayer/Control/BrakeButton" to="CanvasLayer/Control" method="_on_brake_button_button_down"]
-[connection signal="button_up" from="CanvasLayer/Control/BrakeButton" to="CanvasLayer/Control" method="_on_brake_button_button_up"]
-[connection signal="button_down" from="CanvasLayer/Control/SteerLeftButton" to="CanvasLayer/Control" method="_on_steer_left_button_button_down"]
-[connection signal="button_up" from="CanvasLayer/Control/SteerLeftButton" to="CanvasLayer/Control" method="_on_steer_left_button_button_up"]
-[connection signal="button_down" from="CanvasLayer/Control/SteerRightButton" to="CanvasLayer/Control" method="_on_steer_right_button_button_down"]
-[connection signal="button_up" from="CanvasLayer/Control/SteerRightButton" to="CanvasLayer/Control" method="_on_steer_right_button_button_up"]
+[node name="HandbrakeButton" type="Button" parent="MobileUI/Control" unique_id=68642150]
+layout_mode = 0
+offset_left = 905.0
+offset_top = 13.0
+offset_right = 1141.0
+offset_bottom = 161.0
+text = "HANDBRAKE
+"
+
+[connection signal="button_down" from="MobileUI/Control/AccelerateButton" to="MobileUI/Control" method="_on_accelerate_button_button_down"]
+[connection signal="button_up" from="MobileUI/Control/AccelerateButton" to="MobileUI/Control" method="_on_accelerate_button_button_up"]
+[connection signal="button_down" from="MobileUI/Control/BrakeButton" to="MobileUI/Control" method="_on_brake_button_button_down"]
+[connection signal="button_up" from="MobileUI/Control/BrakeButton" to="MobileUI/Control" method="_on_brake_button_button_up"]
+[connection signal="button_down" from="MobileUI/Control/SteerLeftButton" to="MobileUI/Control" method="_on_steer_left_button_button_down"]
+[connection signal="button_up" from="MobileUI/Control/SteerLeftButton" to="MobileUI/Control" method="_on_steer_left_button_button_up"]
+[connection signal="button_down" from="MobileUI/Control/SteerRightButton" to="MobileUI/Control" method="_on_steer_right_button_button_down"]
+[connection signal="button_up" from="MobileUI/Control/SteerRightButton" to="MobileUI/Control" method="_on_steer_right_button_button_up"]
+[connection signal="button_down" from="MobileUI/Control/HandbrakeButton" to="MobileUI/Control" method="_on_handbrake_button_button_down"]
+[connection signal="button_up" from="MobileUI/Control/HandbrakeButton" to="MobileUI/Control" method="_on_handbrake_button_button_up"]
