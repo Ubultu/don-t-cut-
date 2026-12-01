@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://clw5oh318uct2"]
+
+[ext_resource type="Script" uid="uid://u3o6kr7qhb87" path="res://scripts/platform_select.gd" id="1_2i0lg"]
+[ext_resource type="Shader" uid="uid://cibkis8nvbn55" path="res://shaders/main_menu.gdshader" id="1_rmbfv"]
+[ext_resource type="Texture2D" uid="uid://djjw3h3cme05o" path="res://textures/backround5.png" id="2_2i0lg"]
+[ext_resource type="Texture2D" uid="uid://dvoi0d4uq1dc" path="res://textures/logo.png" id="3_trv1x"]
+[ext_resource type="Texture2D" uid="uid://b76eglqf1alfy" path="res://textures/PCbutton.png" id="4_53v0g"]
+[ext_resource type="Texture2D" uid="uid://mbblhlm0wdvx" path="res://textures/MOBILEButton.png" id="5_8h4ps"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_asbuk"]
+render_priority = 0
+shader = ExtResource("1_rmbfv")
+
+[node name="PlatformSelect" type="Control" unique_id=1866873708]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_2i0lg")
+
+[node name="TiledBackround" type="Sprite2D" parent="." unique_id=565950213]
+texture_repeat = 2
+material = SubResource("ShaderMaterial_asbuk")
+position = Vector2(596, 319)
+texture = ExtResource("2_2i0lg")
+region_enabled = true
+region_rect = Rect2(0, 0, 1920, 1080)
+
+[node name="LogoPic" type="TextureRect" parent="." unique_id=506054750]
+layout_mode = 0
+offset_left = 295.0
+offset_right = 889.0
+offset_bottom = 198.0
+texture = ExtResource("3_trv1x")
+expand_mode = 1
+
+[node name="PCButton" type="Button" parent="." unique_id=890866828]
+layout_mode = 0
+offset_left = 101.0
+offset_top = 214.0
+offset_right = 501.0
+offset_bottom = 614.0
+pivot_offset = Vector2(200, 200)
+icon = ExtResource("4_53v0g")
+flat = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="MobileButton" type="Button" parent="." unique_id=946374025]
+layout_mode = 0
+offset_left = 663.0
+offset_top = 214.0
+offset_right = 1063.0
+offset_bottom = 614.0
+pivot_offset = Vector2(200, 200)
+icon = ExtResource("5_8h4ps")
+flat = true
+icon_alignment = 1
+expand_icon = true
+
+[connection signal="mouse_entered" from="PCButton" to="." method="_on_pc_button_mouse_entered"]
+[connection signal="mouse_exited" from="PCButton" to="." method="_on_pc_button_mouse_exited"]
+[connection signal="pressed" from="PCButton" to="." method="_on_pc_button_pressed"]
+[connection signal="mouse_entered" from="MobileButton" to="." method="_on_mobile_button_mouse_entered"]
+[connection signal="mouse_exited" from="MobileButton" to="." method="_on_mobile_button_mouse_exited"]
+[connection signal="pressed" from="MobileButton" to="." method="_on_mobile_button_pressed"]

@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Don't CUT!"
-run/main_scene="uid://cru86u7n0quih"
+run/main_scene="uid://clw5oh318uct2"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
