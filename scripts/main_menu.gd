@@ -3,8 +3,11 @@ extends Control
 var backround_tween: Tween
 
 func _on_platform_select_button_pressed() -> void:
-	GameSettings.control_node = "platformselect"
+	GameSettings.control_mode = "platformselect"
 	get_tree().change_scene_to_file("res://scenes/platform_select.tscn")
+
+func _on_play_button_pressed() -> void:
+	get_tree().change_scene_to_file("res://scenes/main.tscn")
 
 
 func animate_backround():

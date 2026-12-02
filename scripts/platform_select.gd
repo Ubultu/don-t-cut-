@@ -1,10 +1,10 @@
 extends Control
 
 func _on_pc_button_pressed() -> void:
-	GameSettings.control_node = "pc"
+	GameSettings.control_mode = "pc"
 	get_tree().change_scene_to_file("res://scenes/main_menu.tscn")
 func _on_mobile_button_pressed() -> void:
-	GameSettings.control_node = "mobile"
+	GameSettings.control_mode = "mobile"
 	get_tree().change_scene_to_file("res://scenes/main_menu.tscn")
 	
 	

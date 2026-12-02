@@ -48,4 +48,5 @@ offset_bottom = 308.0
 texture = ExtResource("5_tbmy8")
 expand_mode = 1
 
+[connection signal="pressed" from="PlayButton" to="." method="_on_play_button_pressed"]
 [connection signal="pressed" from="PlatformSelectButton" to="." method="_on_platform_select_button_pressed"]

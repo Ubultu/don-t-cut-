@@ -1,3 +1,3 @@
 extends Node
 
-var control_node = "pc"
+var control_mode = "pc"
