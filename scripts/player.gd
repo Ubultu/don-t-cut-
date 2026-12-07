@@ -55,8 +55,8 @@ func is_outline(c: Color) -> bool:
 
 #main driving functions
 func _physics_process(delta: float) -> void:
-	var frontpixel = (frontsensor.global_position + Vector2(2758.5, 2758.5)) / 11.034
-	var backpixel = (backsensor.global_position + Vector2(2758.5, 2758.5)) / 11.034
+	var frontpixel = (frontsensor.global_position + Vector2(2758.5, 2758.5)) / 11.034  
+	var backpixel = (backsensor.global_position + Vector2(2758.5, 2758.5)) / 11.034   
 	if 0 <= frontpixel.x and frontpixel.x < 500 and 0 <= frontpixel.y and frontpixel.y < 500 and 0 <= backpixel.x and backpixel.x < 500 and 0 <= backpixel.y and backpixel.y < 500:
 		front_pixel_color = map_image.get_pixel(int(frontpixel.x), int(frontpixel.y))
 		back_pixel_color = map_image.get_pixel(int(backpixel.x), int(backpixel.y))
