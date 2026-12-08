@@ -34,8 +34,11 @@ var skid_parent: Node
 var current_left_skid: Line2D = null
 var current_right_skid: Line2D = null
 
-#Map variables
-@onready var map_image = $"../Stage/stage".texture.get_image()
+#map variables (these change with the active stage)
+var map_scale := 11.034
+var map_image: Image
+var map_size := Vector2.ZERO
+var map_offset := Vector2.ZERO
 var front_pixel_color: Color
 var back_pixel_color: Color
 
@@ -53,11 +56,27 @@ func is_outline(c: Color) -> bool:
 	return c.r < OUTLINE_MAX and c.g < OUTLINE_MAX and c.b < OUTLINE_MAX
 
 
+func load_map(stage: String) -> void:
+	var sprite: Sprite2D
+	if stage == "2":
+		sprite = $"../Stage2/Stage2"  # change to your stage 2 map's real path
+		map_scale = 19.08
+	else:
+		sprite = $"../Stage/stage"
+		map_scale = 11.034
+	map_image = sprite.texture.get_image()
+	map_size = Vector2(map_image.get_width(), map_image.get_height())
+	map_offset = map_size * map_scale / 2.0 - sprite.global_position
+	print("Map: ", stage, " size=", map_size, " scale=", map_scale, " offset=", map_offset)
+
+
 #main driving functions
 func _physics_process(delta: float) -> void:
-	var frontpixel = (frontsensor.global_position + Vector2(2758.5, 2758.5)) / 11.034  
-	var backpixel = (backsensor.global_position + Vector2(2758.5, 2758.5)) / 11.034   
-	if 0 <= frontpixel.x and frontpixel.x < 500 and 0 <= frontpixel.y and frontpixel.y < 500 and 0 <= backpixel.x and backpixel.x < 500 and 0 <= backpixel.y and backpixel.y < 500:
+	var frontpixel = (frontsensor.global_position + map_offset) / map_scale
+	var backpixel = (backsensor.global_position + map_offset) / map_scale
+	var map_rect := Rect2(Vector2.ZERO, map_size)
+
+	if map_rect.has_point(frontpixel) and map_rect.has_point(backpixel):
 		front_pixel_color = map_image.get_pixel(int(frontpixel.x), int(frontpixel.y))
 		back_pixel_color = map_image.get_pixel(int(backpixel.x), int(backpixel.y))
 
@@ -148,4 +167,7 @@ func _ready() -> void:
 	skid_parent = get_parent()
 	left_skid_mark.visible = false
 	right_skid_mark.visible = false
+
+	GameSettings.stage_changed.connect(load_map)
+	load_map(GameSettings.active_stage)
 	print(GameSettings.control_mode)

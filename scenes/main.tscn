@@ -2,21 +2,23 @@
 
 [ext_resource type="PackedScene" uid="uid://bj08l7m6n3n65" path="res://scenes/stage.tscn" id="1_0wfyh"]
 [ext_resource type="PackedScene" uid="uid://w4ftixe7frp4" path="res://scenes/stage2.tscn" id="1_85g3d"]
+[ext_resource type="Script" uid="uid://ctjyym0w3w0lo" path="res://scripts/main.gd" id="1_choun"]
 [ext_resource type="PackedScene" uid="uid://duceo4vccsv7h" path="res://scenes/player.tscn" id="2_sugp2"]
 [ext_resource type="Texture2D" uid="uid://cocm7nufp82q8" path="res://textures/pixil-layer-Layer 1 (2).png" id="3_sugp2"]
 [ext_resource type="Script" uid="uid://b5ubnel6xstuq" path="res://scripts/control.gd" id="4_jyhfs"]
 [ext_resource type="Texture2D" uid="uid://c4w8v86b5kwp7" path="res://textures/Gas_pedal.png" id="5_tipki"]
 [ext_resource type="Texture2D" uid="uid://k3c4np8xm7wl" path="res://textures/Brake_pedal.png" id="6_85g3d"]
+[ext_resource type="Texture2D" uid="uid://2c2hjaebaboc" path="res://textures/pixil-layer-Layer 1 (4).png" id="6_ya4ey"]
 [ext_resource type="Texture2D" uid="uid://4srwejtr2utq" path="res://textures/SteerLeft_Button.png" id="7_choun"]
 [ext_resource type="Texture2D" uid="uid://cdvlmp7dxy517" path="res://textures/SteerRight_Button.png" id="8_ya4ey"]
 
 [node name="Main" type="Node2D" unique_id=1321788936]
-
-[node name="Stage2" parent="." unique_id=1596632063 instance=ExtResource("1_85g3d")]
-visible = false
+script = ExtResource("1_choun")
 
 [node name="Stage" parent="." unique_id=1312096542 instance=ExtResource("1_0wfyh")]
 visibility_layer = 4
+
+[node name="Stage2" parent="." unique_id=1596632063 instance=ExtResource("1_85g3d")]
 
 [node name="Player" parent="." unique_id=558424073 instance=ExtResource("2_sugp2")]
 visibility_layer = 2
@@ -25,6 +27,11 @@ position = Vector2(1690, 2328)
 [node name="trees" type="Sprite2D" parent="." unique_id=1975910650]
 scale = Vector2(11.034, 11.034)
 texture = ExtResource("3_sugp2")
+
+[node name="treesstage2" type="Sprite2D" parent="." unique_id=2041043605]
+position = Vector2(-2676, -6925)
+scale = Vector2(19.08, 19.08)
+texture = ExtResource("6_ya4ey")
 
 [node name="MobileUI" type="CanvasLayer" parent="." unique_id=1872543378]
 
@@ -101,6 +108,12 @@ offset_bottom = 161.0
 text = "HANDBRAKE
 "
 
+[node name="2ndstagehotbutton" type="Button" parent="MobileUI/Control" unique_id=388202875]
+layout_mode = 0
+offset_right = 21.0
+offset_bottom = 21.0
+text = "Stage 2"
+
 [connection signal="button_down" from="MobileUI/Control/AccelerateButton" to="MobileUI/Control" method="_on_accelerate_button_button_down"]
 [connection signal="button_up" from="MobileUI/Control/AccelerateButton" to="MobileUI/Control" method="_on_accelerate_button_button_up"]
 [connection signal="button_down" from="MobileUI/Control/BrakeButton" to="MobileUI/Control" method="_on_brake_button_button_down"]
@@ -111,3 +124,4 @@ text = "HANDBRAKE
 [connection signal="button_up" from="MobileUI/Control/SteerRightButton" to="MobileUI/Control" method="_on_steer_right_button_button_up"]
 [connection signal="button_down" from="MobileUI/Control/HandbrakeButton" to="MobileUI/Control" method="_on_handbrake_button_button_down"]
 [connection signal="button_up" from="MobileUI/Control/HandbrakeButton" to="MobileUI/Control" method="_on_handbrake_button_button_up"]
+[connection signal="pressed" from="MobileUI/Control/2ndstagehotbutton" to="MobileUI/Control" method="_on_ndstagehotbutton_pressed"]

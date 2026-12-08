@@ -15,6 +15,7 @@ scale = Vector2(2.2666664, 2.232061)
 texture = ExtResource("2_g2els")
 
 [node name="PlayerCamera" type="Camera2D" parent="." unique_id=476120671]
+scale = Vector2(11.639998, 11.639998)
 
 [node name="CarCollison" type="CollisionShape2D" parent="." unique_id=2134589935]
 scale = Vector2(18, 28)
