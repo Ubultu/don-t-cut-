@@ -13,3 +13,12 @@ to make it work step by step
   9. DONE
 
 for starters press F5 to start debugging
+Controls:
+W - Forward
+S   -  Brake/Reverse
+A  - Steer left
+D  - Steer right
+T - change stage (WIP recomended to switch at the start at 1st stage)
+
+PS.:
+I know the Handbrake is there on phone and it's SPACE for PCs but it's still a WIP so use it for your own safety
