@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://cru86u7n0quih"]
 
 [ext_resource type="Script" uid="uid://by53yiyne5u3l" path="res://scripts/main_menu.gd" id="1_l6cm7"]
+[ext_resource type="Texture2D" uid="uid://bm3hjrqfpvmta" path="res://textures/Névtelen.png" id="3_bqqt6"]
 [ext_resource type="Texture2D" uid="uid://djjw3h3cme05o" path="res://textures/backround5.png" id="4_oa1go"]
-[ext_resource type="Texture2D" uid="uid://dvoi0d4uq1dc" path="res://textures/logo.png" id="5_tbmy8"]
 
 [node name="MainMenu" type="Control" unique_id=1499250048]
 layout_mode = 3
@@ -45,7 +45,7 @@ metadata/_edit_use_anchors_ = true
 layout_mode = 1
 offset_right = 924.0
 offset_bottom = 308.0
-texture = ExtResource("5_tbmy8")
+texture = ExtResource("3_bqqt6")
 expand_mode = 1
 
 [connection signal="pressed" from="PlayButton" to="." method="_on_play_button_pressed"]
